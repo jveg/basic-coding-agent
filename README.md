@@ -20,14 +20,14 @@ top of it in later weeks.
    `run_shell`), each sandboxed to a `base_dir` so the agent can't touch
    anything outside the target project. Path traversal is explicitly
    rejected, not just discouraged.
-3. `agent/main.py` — entrypoint. Points the agent at `sandbox_repo/`, a
+3. `agent/main.py` — entrypoint. Points the agent at `sandbox-repo/`, a
    tiny calculator module with one deliberate bug (`divide` uses integer
    division instead of float division), and a test suite that catches it.
 
 ## Setup
 
 ```bash
-cd coding-agent
+cd basic-coding-agent
 pip install -r requirements.txt
 export ANTHROPIC_API_KEY=sk-ant-...   # get one at console.anthropic.com
 ```
@@ -39,8 +39,8 @@ python -m agent.main
 ```
 
 You should see the agent:
-1. List files in `sandbox_repo/` to orient itself.
-2. Run `python -m unittest discover -s tests -v` and see `test_divide` fail.
+1. List files in `sandbox-repo/` to orient itself.
+2. Run `python -m unittest discover -s test -v` and see `test_divide` fail.
 3. Read `calculator.py`, spot the `//` where `/` should be.
 4. Write the fix.
 5. Re-run tests to confirm all 6 pass.
@@ -52,8 +52,8 @@ Every tool call is printed live, and a full log is available on
 ## Verify the bug/test setup manually (optional, no API key needed)
 
 ```bash
-cd sandbox_repo
-python -m unittest discover -s tests -v
+cd sandbox-repo
+python -m unittest discover -s test -v
 # should show 5 passed, 1 failed (test_divide)
 ```
 
