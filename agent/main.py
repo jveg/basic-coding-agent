@@ -25,9 +25,9 @@ Your job: diagnose and fix failing tests. Always:
 instead of guessing randomly.
 """
 
-BASE_DIR = os.path.join(os.path.dirname(__file__), "..", "sandbox_repo")
+BASE_DIR = os.path.join(os.path.dirname(__file__), "..", "sandbox-repo")
 
-TASK = "Run the test suite in this project (use: python -m unittest discover -s tests -v) " \
+TASK = "Run the test suite in this project (use: python -m unittest discover -s test -v) " \
        "and fix any failing tests. Report what was wrong and what you changed."
 
 

@@ -2,9 +2,9 @@
 Uses the standard-library unittest module on purpose -- zero pip installs
 needed to run this demo. Run with:
 
-    python -m unittest discover -s tests -v
+    python -m unittest discover -s test -v
 
-from inside sandbox_repo/.
+from inside sandbox-repo/.
 """
 
 import sys
